@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Scotland’s monthly A&E attendances and four-hour performance by NHS board.">
+  <title>Emergency Care Time Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#explore">Skip to the atlas</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true"></span>Emergency Care Time Atlas</a>
+      <a href="#method" class="method-link">Data and method</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="lead" aria-labelledby="page-title">
+      <p class="dataset-name">NHS Scotland · Monthly A&amp;E activity</p>
+      <h1 id="page-title">How long do A&amp;E visits take?</h1>
+      <p id="intro">Explore four-hour performance and total attendances across time and NHS boards.</p>
+      <div class="key-months" id="key-months"></div>
+    </section>
+    <section class="explorer" id="explore" aria-labelledby="explore-heading">
+      <div class="explorer-top">
+        <div>
+          <h2 id="explore-heading">Explore the timeline</h2>
+          <p id="coverage">Loading the monthly data…</p>
+        </div>
+        <div class="controls">
+          <label for="board">NHS board
+            <select id="board"><option value="national">Scotland</option></select>
+          </label>
+          <label for="metric">Chart measure
+            <select id="metric">
+              <option value="rate">Within four hours (%)</option>
+              <option value="volume">Attendances</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="statbar" aria-live="polite" aria-atomic="true">
+        <div><span>Selected month</span><strong id="selected-date">—</strong></div>
+        <div><span>Within four hours</span><strong id="selected-rate">—</strong><small id="selected-change"></small></div>
+        <div><span>Attendances</span><strong id="selected-count">—</strong></div>
+      </div>
+      <p class="coverage-note" id="coverage-note" hidden></p>
+      <figure class="plot">
+        <figcaption id="chart-label">Share of attendances completed within four hours</figcaption>
+        <div class="plot-frame">
+          <canvas id="trend" role="img" aria-labelledby="chart-label" aria-describedby="chart-summary"></canvas>
+        </div>
+        <p id="chart-summary" class="sr-only"></p>
+        <p id="chart-reference" class="chart-reference"></p>
+      </figure>
+      <div class="timeline">
+        <div class="timeline-buttons">
+          <button id="prev" type="button" aria-label="Previous month">←</button>
+          <button id="next" type="button" aria-label="Next month">→</button>
+        </div>
+        <div class="slider">
+          <label for="month">Month</label>
+          <input id="month" type="range" min="0" max="0" value="0" disabled>
+          <div class="slider-labels" aria-hidden="true"><span id="first-label"></span><span id="last-label"></span></div>
+        </div>
+        <label class="jump" for="month-select">Jump to month
+          <select id="month-select"></select>
+        </label>
+      </div>
+    </section>
+    <section class="comparison" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Compare NHS boards</h2>
+      <p id="comparison-summary"></p>
+      <div class="table-scroll" tabindex="0" aria-label="NHS board comparison">
+        <table>
+          <caption class="sr-only">NHS board results for the selected month</caption>
+          <thead><tr><th scope="col">NHS board</th><th scope="col">Within four hours</th><th class="number-cell" scope="col">Attendances</th></tr></thead>
+          <tbody id="board-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <details id="history">
+      <summary>View monthly values as a table</summary>
+      <div class="table-scroll history-scroll" tabindex="0" aria-label="Monthly values">
+        <table>
+          <caption id="history-caption" class="sr-only"></caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Within four hours</th><th class="number-cell" scope="col">Attendances</th></tr></thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+      </div>
+    </details>
+    <section class="method" id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">Data and method</h2>
+      <p id="method-calculation"></p>
+      <p>Attendances are visits rather than unique people. Differences across months or boards can reflect changes in activity, service mix and recording. A difference alone cannot explain its cause.</p>
+      <p id="study-notes"></p>
+      <p>Contains Public Health Scotland data from the Scottish Health and Social Care Open Data platform, supplied for The Data Lab Community competition. The underlying monthly activity series is published under the UK Open Government Licence.</p>
+      <a href="https://thedatalab.com/data-visualisation-competition/">The Data Lab competition</a>
+      <a href="https://www.opendata.nhs.scot/dataset/monthly-accident-and-emergency-activity-and-waiting-times">Public Health Scotland source documentation</a>
+      <a href="https://www.gov.scot/publications/four-hour-emergency-access-standard-expert-working-group-recommendations-report/pages/2/">Scottish Government access standard</a>
+    </section>
+    <noscript><p class="error">The atlas requires JavaScript to explore the data locally.</p></noscript>
+  </main>
+</body>
+</html>
